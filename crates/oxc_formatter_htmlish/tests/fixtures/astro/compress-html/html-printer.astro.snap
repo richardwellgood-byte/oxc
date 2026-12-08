@@ -12,6 +12,8 @@ source: crates/oxc_formatter_htmlish/tests/fixtures/mod.rs
 </div>
 <textarea>
 </textarea>
+<title>  a   b  </title>
+<iframe>  a   b  </iframe>
 
 ==================== Output ====================
 ---------------------------------------------
@@ -32,6 +34,8 @@ source: crates/oxc_formatter_htmlish/tests/fixtures/mod.rs
   d
 </div>
 <textarea></textarea>
+<title>a b</title>
+<iframe> a b </iframe>
 
 ----------------------------------------------
 { astroCompressHTML: "html", printWidth: 100 }
@@ -48,6 +52,8 @@ source: crates/oxc_formatter_htmlish/tests/fixtures/mod.rs
   d
 </div>
 <textarea></textarea>
+<title>a b</title>
+<iframe> a b </iframe>
 
 ---------------------------------------------
 { astroCompressHTML: "none", printWidth: 80 }
@@ -67,6 +73,8 @@ source: crates/oxc_formatter_htmlish/tests/fixtures/mod.rs
   d
 </div>
 <textarea></textarea>
+<title>a b</title>
+<iframe> a b </iframe>
 
 ----------------------------------------------
 { astroCompressHTML: "none", printWidth: 100 }
@@ -83,5 +91,7 @@ source: crates/oxc_formatter_htmlish/tests/fixtures/mod.rs
   d
 </div>
 <textarea></textarea>
+<title>a b</title>
+<iframe> a b </iframe>
 
 ===================== End =====================

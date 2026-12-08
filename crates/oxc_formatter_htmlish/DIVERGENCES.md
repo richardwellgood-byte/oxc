@@ -81,7 +81,8 @@ in `"jsx"`, JS lays out the template, and its compiler drops the line breaks pri
 
 The mode decides which whitespace Astro's compiler keeps; what it drops renders nothing, and prints as none:
 an element's only child, a whitespace-only text, under `"html"` (a slot's fallback, a custom element's children too),
-and a component's in every mode (`<Card> </Card>` passes it no slot), but a custom element's (`<my-el>`), which keeps it as an HTML element does under `"jsx"` and `"none"`.
+and a component's in every mode (`<Card> </Card>` passes it no slot), but a custom element's (`<my-el>`), which keeps it as an HTML element does under `"jsx"` and `"none"`;
+under `"jsx"`, whitespace with a line break renders nothing either (`<slot>⏎</slot>` prints `<slot></slot>`, which the plugin prints `<slot> </slot>`, a space its fallback).
 `prettier-plugin-astro` drops it in an HTML element only. The tag keeps its form (DIVERGENCES.md#astro-tag-form-as-written).
 
 ## astro-empty-slot-whitespace
@@ -170,6 +171,24 @@ Prettier's JSX and HTML printers keep the form as written, the layouts of `"jsx"
 A class list prints its names one space apart, in every mode as in every dialect and as Prettier prints a `.html` or `.vue` file's (DIVERGENCES.md#class-ascii-whitespace, apps/oxfmt/DIVERGENCES.md#astro-jsx-attribute-values-formatted).
 `prettier-plugin-astro` joins each line's names and keeps the line breaks, in every mode. HTML reads both lists alike.
 
+## astro-namespaced-component-name
+
+- Why: semantics (`prettier-plugin-astro`'s output reads as component `Ns` with a prop `:Comp`)
+- Pin: `tests/fixtures/astro/namespaced-component.astro`
+
+```astro
+<!-- input -->
+<Ns:Comp a="1" />
+
+<!-- ours -->
+<Ns:Comp a="1" />
+
+<!-- prettier -->
+<Ns :Comp a="1" />
+```
+
+A component's name holding `:` prints as written, as every name does. `prettier-plugin-astro` splits it at the `:` (its parser reads `Ns` as the name and `:Comp` as an attribute), another component.
+
 ## astro-plugin-html-printer
 
 - Why: uniform-rule (markup lays out in its mode's language: HTML's under `astro.compressHTML: "html"` / `"none"`, as Prettier prints a `.html` file; a `{}` as Vue's `{{ }}`)
@@ -220,6 +239,7 @@ In `astro.compressHTML: "html"` and `"none"`, the markup lays out as HTML (apps/
 a line break after a `<br />` that whitespace follows, one before a lone child after a line break (an element, or a `{}` as Vue's `{{ }}`), line breaks kept between inline siblings,
 an end tag's `>` borrowed onto the next line after an inline child glued to its end (`c.</span⏎>`), an element of comments only glued to them (DIVERGENCES.md#comment-only-element-edges),
 a self-closing element's attributes kept on one line past the width, its `/>` moved to the next line (`<svg … ⏎/>`, where ours breaks the attributes),
+the content of `title`, `iframe`, `noembed`, `noframes` and `math` as written (the plugin's raw text elements, which Prettier's HTML printer and ours lay out, in every mode),
 and no line break after `<textarea>`, which HTML drops (in every mode: in `jsx` a `<textarea>` is a hole this crate prints).
 The plugin's printer also lends an inline element's `>` to a glued text in one place and not in another of the same form.
 
