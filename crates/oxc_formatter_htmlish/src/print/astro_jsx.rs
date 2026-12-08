@@ -19,7 +19,7 @@ use cow_utils::CowUtils;
 use oxc_allocator::{ArenaVec, StringBuilder};
 use oxc_formatter_core::{
     FormatElement, FormatOptions, PlaceholderPiece,
-    builders::{group, host_frame, host_part, line_suffix_boundary, text},
+    builders::{group, host_frame, host_part, text},
     map_text_in_ir, write,
 };
 use oxc_htmlish_parser::{
@@ -230,8 +230,7 @@ fn markup_ir<'a>(
     f: &mut HtmlishFormatter<'_, 'a>,
     write: impl Fn(&mut HtmlishFormatter<'_, 'a>),
 ) -> ArenaVec<'a, FormatElement<'a>> {
-    // A line comment JS defers to the end of its line ends before it, not inside the markup
-    f.format_to_vec(|f| write!(f, [line_suffix_boundary(), host_part(&format_with(|f| write(f)))]))
+    f.format_to_vec(|f| write!(f, host_part(&format_with(|f| write(f)))))
 }
 
 fn has_end_tag(t: &Tree<'_>, id: NodeId) -> bool {
@@ -427,15 +426,8 @@ fn code<'a>(t: &'a Tree<'a>, id: NodeId, s: &mut State<'a>, f: &mut HtmlishForma
     let mut at = expression.code.start;
     for chunk in t.chunks(id) {
         let span = t[chunk].span;
-        let before = Span::new(at, span.start);
-        s.copy(source, before);
-        // Markup a suppression comment ignores (`// prettier-ignore`), a hole of its source as written:
-        // JS would print the JSX this writes as written, its attributes already rewritten
-        if astro::ends_in_suppression_comment(before.slice(source)) {
-            let written = span.slice(source);
-            let ir = markup_ir(f, |f| write!(f, text(written)));
-            s.hole(ir, true, written);
-        } else if let Some(only) = t[chunk].first_child.filter(|&only| t[only].next.is_none()) {
+        s.copy(source, Span::new(at, span.start));
+        if let Some(only) = t[chunk].first_child.filter(|&only| t[only].next.is_none()) {
             node(t, only, s, f);
         } else {
             // Its roots in the host's children element, which prints no tags (no `<>`, which Astro reads as a `Fragment`)

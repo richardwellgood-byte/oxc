@@ -171,31 +171,34 @@ impl Builder<'_> {
             facts.prev = prev;
             facts.has_leading_spaces = leading || pending_space;
             facts.has_trailing_spaces = trailing;
-            match prev {
-                Some(prev) => {
-                    match &root[prev].kind {
-                        // Astro's JSX form of the comment, a `{}` of it only (`{/* prettier-ignore */}`)
-                        NodeKind::AstroExpression(expression)
-                            if expression.kind == AstroExpressionKind::Empty =>
-                        {
-                            let code = expression.code.slice(self.tree.source).trim();
-                            self.facts(id).suppressed = is_suppression_comment(code);
-                        }
-                        NodeKind::Comment(comment) if !comment.bogus => {
-                            let content = comment.content.slice(self.tree.source);
-                            self.facts(id).suppressed = is_suppression_marker(content);
-                            // Every block of a Vue file is a block
-                            if let Some(display) = display_comment(content)
-                                && !self.tree.is_sfc_block(id)
-                            {
-                                self.facts(id).display = display;
-                            }
-                        }
-                        _ => {}
+            if let Some(prev) = prev {
+                match &root[prev].kind {
+                    // Astro's JSX form of the comment, a `{}` of it only (`{/* prettier-ignore */}`)
+                    NodeKind::AstroExpression(expression)
+                        if expression.kind == AstroExpressionKind::Empty =>
+                    {
+                        let code = expression.code.slice(self.tree.source).trim();
+                        self.facts(id).suppressed = is_suppression_comment(code);
                     }
-                    self.facts(prev).next = Some(id);
+                    NodeKind::Comment(comment) if !comment.bogus => {
+                        let content = comment.content.slice(self.tree.source);
+                        self.facts(id).suppressed = is_suppression_marker(content);
+                        // Every block of a Vue file is a block
+                        if let Some(display) = display_comment(content)
+                            && !self.tree.is_sfc_block(id)
+                        {
+                            self.facts(id).display = display;
+                        }
+                    }
+                    _ => {}
                 }
-                None => self.facts(parent).first_child = Some(id),
+                self.facts(prev).next = Some(id);
+            } else {
+                self.facts(parent).first_child = Some(id);
+                // An Astro expression's markup a suppression comment in its code ignores (`// prettier-ignore`)
+                if matches!(root[parent].kind, NodeKind::AstroChunk) {
+                    self.facts(id).suppressed = chunk_ignored(root, parent, self.tree.source);
+                }
             }
             any_hidden |= self.is_hidden(id);
             if self.tree.rules.lowercase_known_names {
@@ -428,4 +431,29 @@ fn next_child(root: &Root<'_>, parent: NodeId, mut id: NodeId) -> Option<NodeId>
         }
         id = root[id].parent.filter(|&up| up != parent)?;
     }
+}
+
+/// The code before markup chunk `chunk` in its expression, from the previous chunk or the code's start, ends in a suppression comment.
+fn chunk_ignored(root: &Root<'_>, chunk: NodeId, source: &str) -> bool {
+    let Some(expression) = root[chunk].parent else { return false };
+    let NodeKind::AstroExpression(code) = &root[expression].kind else { return false };
+    let from = root
+        .children(expression)
+        .map(|(id, _)| id)
+        .take_while(|&id| id != chunk)
+        .last()
+        .map_or(code.code.start, |previous| root[previous].span.end);
+    ends_in_suppression_comment(Span::new(from, root[chunk].span.start).slice(source))
+}
+
+/// `code` ends in a suppression comment (`// prettier-ignore`, `/* prettier-ignore */`), whitespace aside.
+fn ends_in_suppression_comment(code: &str) -> bool {
+    let code = code.trim_end();
+    let comment = if code.ends_with("*/") {
+        code.rfind("/*").map(|at| &code[at..])
+    } else {
+        let line = code.rsplit_once('\n').map_or(code, |(_, line)| line);
+        line.find("//").map(|at| &line[at..])
+    };
+    comment.is_some_and(is_suppression_comment)
 }

@@ -8,7 +8,7 @@
 //! Asked from one line where the JSX printer writes an element's tags (find it by `host_markup::`).
 
 use oxc_ast::ast::{JSXAttribute, JSXAttributeName, JSXElement, JSXElementName};
-use oxc_formatter_core::{Placeholder, PlaceholderPiece};
+use oxc_formatter_core::{FormatElement, Placeholder, PlaceholderPiece};
 
 use crate::formatter::JsFormatter;
 
@@ -22,6 +22,8 @@ pub fn write_hole(element: &JSXElement<'_>, f: &mut JsFormatter<'_, '_>) -> bool
         f.context_mut().set_missing_markup();
         return false;
     };
+    // A line comment pending before the hole ends before the host's markup, not inside it
+    f.write_element(FormatElement::LineSuffixBoundary);
     f.write_elements(ir.iter().cloned());
     true
 }
@@ -78,6 +80,8 @@ pub fn write_attribute_hole(attribute: &JSXAttribute<'_>, f: &mut JsFormatter<'_
         f.context_mut().set_missing_markup();
         return false;
     };
+    // A line comment pending before the hole ends before the host's markup, not inside it
+    f.write_element(FormatElement::LineSuffixBoundary);
     f.write_elements(ir.iter().cloned());
     true
 }
