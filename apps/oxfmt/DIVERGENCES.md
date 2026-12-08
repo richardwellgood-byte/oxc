@@ -1719,6 +1719,28 @@ Astro's compiler extracts a `<style>` and joins the whitespace around it (`<span
 under `astro.compressHTML: "jsx"`, where a line break's whitespace renders nothing, a same-line space around it stays, written `{" "}` where the line breaks.
 `prettier-plugin-astro` lays a `<style>` out as a block, dropping that whitespace (`<span>a</span><span>b</span>`).
 
+## astro-jsx-whitespace-sensitivity-ignore
+
+- Why: semantics (Astro's compiler keeps a same-line space under `astro.compressHTML: "jsx"`; withastro/prettier-plugin-astro#500)
+- Pin: `conformance/fixtures/astro/jsx/whitespace-sensitivity-ignore/expression-spaces.astro`
+
+```astro
+<!-- input, `htmlWhitespaceSensitivity: "ignore"` -->
+<p>Get {credits} credits</p>
+<p>Hi {name}, welcome</p>
+
+<!-- ours -->
+<p>Get {credits} credits</p>
+<p>Hi {name}, welcome</p>
+
+<!-- prettier -->
+<p>Get{credits}credits</p>
+<p>Hi{name}, welcome</p>
+```
+
+Under `"jsx"` the template lays out as JSX (DIVERGENCES.md#astro-expression-markup-by-mode), where `htmlWhitespaceSensitivity` does not apply: a same-line space is content its compiler keeps.
+`prettier-plugin-astro` drops one around an expression under `"ignore"`, which renders "Get2500credits".
+
 ## astro-jsx-multiple-roots
 
 - Why: semantics

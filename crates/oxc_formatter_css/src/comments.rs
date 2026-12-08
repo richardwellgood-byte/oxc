@@ -4,8 +4,7 @@ use oxc_formatter_core::{
         empty_line, expand_parent, hard_line_break, line_suffix, maybe_space,
         soft_line_break_or_space, space, text,
     },
-    spec::is_suppression_marker,
-    write,
+    spec, write,
 };
 use oxc_span::{GetSpan, Span};
 
@@ -264,12 +263,7 @@ pub fn flush_trailing_inside_comments(
 
 /// Returns `true` if `comment` is an ignore marker (`/* oxfmt-ignore */` / `/* prettier-ignore */`).
 pub fn is_suppression_comment(source: SourceText<'_>, comment: CssComment) -> bool {
-    let content = source.text_for(&comment.span);
-    let content = content
-        .strip_circumfix("/*", "*/")
-        .or_else(|| content.strip_prefix("//"))
-        .unwrap_or(content);
-    is_suppression_marker(content)
+    spec::is_suppression_comment(source.text_for(&comment.span))
 }
 
 /// Prettier's `lastLineHasInlineComment`: does the last line of a raw

@@ -26,4 +26,4 @@ pub use front_matter::{FrontMatter, blank_front_matter, parse_front_matter};
 pub use gap::{Gap, classify_gap};
 pub use number::{format_trimmed_number, is_simple_number};
 pub use string::normalize_string;
-pub use suppression::is_suppression_marker;
+pub use suppression::{is_suppression_comment, is_suppression_marker};

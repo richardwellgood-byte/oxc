@@ -189,6 +189,70 @@ A class list prints its names one space apart, in every mode as in every dialect
 
 A component's name holding `:` prints as written, as every name does. `prettier-plugin-astro` splits it at the `:` (its parser reads `Ns` as the name and `:Comp` as an attribute), another component.
 
+## astro-expression-comment-prettier-ignore
+
+- Why: invariant (withastro/prettier-plugin-astro#507)
+- Pin: `tests/fixtures/astro/prettier-ignore-expression.astro`
+
+```astro
+<!-- input, `astro.compressHTML: "html"` -->
+<p>
+  text before
+  {/* prettier-ignore */}
+  <a   href="/x"  >link</a>. text after
+</p>
+
+<!-- ours -->
+<p>
+  text before
+  {/* prettier-ignore */}
+  <a   href="/x"  >link</a>. text after
+</p>
+
+<!-- prettier -->
+<p>
+  text before
+  {/* prettier-ignore */}
+  <a   href="/x"  >link</a>>. text after
+</p>
+```
+
+A `{}` of a `prettier-ignore` comment only, Astro's JSX form of `<!-- prettier-ignore -->`, suppresses the next node as that does, in every mode.
+Under `"html"` and `"none"`, `prettier-plugin-astro`'s output is not a fixpoint: the ignored element's `>` prints again after it on every run.
+
+## astro-caption-expression-spaces
+
+- Why: semantics (Astro's compiler keeps the spaces between a caption's text and its expressions; withastro/prettier-plugin-astro#505)
+- Pin: `tests/fixtures/astro/compress-html/caption.astro`
+
+```astro
+<!-- input, `astro.compressHTML: "html"` -->
+<table>
+  <caption>Compare {a} or {b} today</caption>
+</table>
+
+<!-- ours -->
+<table>
+  <caption>
+    Compare
+    {a}
+    or
+    {b}
+    today
+  </caption>
+</table>
+
+<!-- prettier -->
+<table>
+  <caption>
+    Compare{a}or{b}today
+  </caption>
+</table>
+```
+
+A `<caption>` lays out as Prettier's HTML printer lays it out in a `.html` file, its children one per line, the spaces between them line breaks (DIVERGENCES.md#astro-plugin-html-printer).
+`prettier-plugin-astro` drops the spaces around an expression there, in every mode: the caption reads "CompareAorBtoday".
+
 ## astro-plugin-html-printer
 
 - Why: uniform-rule (markup lays out in its mode's language: HTML's under `astro.compressHTML: "html"` / `"none"`, as Prettier prints a `.html` file; a `{}` as Vue's `{{ }}`)

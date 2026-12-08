@@ -1,8 +1,11 @@
 use oxc_allocator::{Allocator, ArenaVec};
-use oxc_formatter_core::spec::is_suppression_marker;
+use oxc_formatter_core::spec::{is_suppression_comment, is_suppression_marker};
 use oxc_htmlish_parser::{
     Span,
-    ast::{AttributeKind, Content, Element, Namespace, Node, NodeId, NodeKind, Root, Whitespace},
+    ast::{
+        AstroExpressionKind, AttributeKind, Content, Element, Namespace, Node, NodeId, NodeKind,
+        Root, Whitespace,
+    },
 };
 
 use super::{Borrows, Facts, TailwindAttributes, Tree, display::display_comment};
@@ -170,17 +173,25 @@ impl Builder<'_> {
             facts.has_trailing_spaces = trailing;
             match prev {
                 Some(prev) => {
-                    if let NodeKind::Comment(comment) = &root[prev].kind
-                        && !comment.bogus
-                    {
-                        let content = comment.content.slice(self.tree.source);
-                        self.facts(id).suppressed = is_suppression_marker(content);
-                        // Every block of a Vue file is a block
-                        if let Some(display) = display_comment(content)
-                            && !self.tree.is_sfc_block(id)
+                    match &root[prev].kind {
+                        // Astro's JSX form of the comment, a `{}` of it only (`{/* prettier-ignore */}`)
+                        NodeKind::AstroExpression(expression)
+                            if expression.kind == AstroExpressionKind::Empty =>
                         {
-                            self.facts(id).display = display;
+                            let code = expression.code.slice(self.tree.source).trim();
+                            self.facts(id).suppressed = is_suppression_comment(code);
                         }
+                        NodeKind::Comment(comment) if !comment.bogus => {
+                            let content = comment.content.slice(self.tree.source);
+                            self.facts(id).suppressed = is_suppression_marker(content);
+                            // Every block of a Vue file is a block
+                            if let Some(display) = display_comment(content)
+                                && !self.tree.is_sfc_block(id)
+                            {
+                                self.facts(id).display = display;
+                            }
+                        }
+                        _ => {}
                     }
                     self.facts(prev).next = Some(id);
                 }

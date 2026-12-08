@@ -12,11 +12,13 @@
 //! What JSX reads otherwise in a text is written so that JS lays it out as the word it is, and back in the output:
 //! `{`, `}`, `<`, `>` as private-use characters ([`ESCAPES`]), a comment in a line of text as a word of its width ([`WORD`]).
 
-use std::fmt::Write as _;
+use std::{borrow::Cow, fmt::Write as _};
+
+use cow_utils::CowUtils;
 
 use oxc_allocator::{ArenaVec, StringBuilder};
 use oxc_formatter_core::{
-    FormatElement, FormatOptions,
+    FormatElement, FormatOptions, PlaceholderPiece,
     builders::{group, host_frame, host_part, text},
     map_text_in_ir, write,
 };
@@ -37,6 +39,8 @@ struct State<'a> {
     /// Where the expressions' code in [`Self::code`] is in the source.
     runs: SourceRuns<'a>,
     markup: Vec<&'a [FormatElement<'a>]>,
+    /// Each markup hole's source, which a hole JS prints as written goes back to ([`restore_holes`]).
+    written: Vec<&'a str>,
     /// Comments in a text, each written as one word of its width ([`WORD`]).
     words: Vec<&'a str>,
     /// A private-use character is written for a text's ([`escape`], [`WORD`]), which the output turns back.
@@ -49,6 +53,7 @@ impl<'a> State<'a> {
             code: StringBuilder::new_in(f.allocator()),
             runs: SourceRuns::new_in(f.allocator()),
             markup: Vec::new(),
+            written: Vec::new(),
             words: Vec::new(),
             escaped: false,
         }
@@ -59,19 +64,20 @@ impl<'a> State<'a> {
         self.runs.copy(&mut self.code, source, span);
     }
 
-    /// Writes the name of markup hole `ir` (`oxfmt_js_{i}_`), and takes `ir`.
-    fn markup(&mut self, ir: ArenaVec<'a, FormatElement<'a>>) -> usize {
+    /// Writes the name of markup hole `ir` (`oxfmt_js_{i}_`), and takes `ir` and its source, `written`.
+    fn markup(&mut self, ir: ArenaVec<'a, FormatElement<'a>>, written: &'a str) -> usize {
         let index = self.markup.len();
         JsInAstroExpression::MARKUP_HOLE.write(&mut self.code, index);
         self.markup.push(ir.into_arena_slice());
+        self.written.push(written);
         index
     }
 
     /// Writes markup hole `ir` as an element, with an end tag where `closed`,
     /// as JSX lays out an element of one next to a word (self-closing, it would break from a word of more than one character).
-    fn hole(&mut self, ir: ArenaVec<'a, FormatElement<'a>>, closed: bool) {
+    fn hole(&mut self, ir: ArenaVec<'a, FormatElement<'a>>, closed: bool, written: &'a str) {
         self.code.push_str("<");
-        let index = self.markup(ir);
+        let index = self.markup(ir, written);
         if closed {
             self.code.push_str("></");
             JsInAstroExpression::MARKUP_HOLE.write(&mut self.code, index);
@@ -113,6 +119,39 @@ fn escape(text: &str, s: &mut State<'_>) {
         rest = &rest[at + 1..];
     }
     s.code.push_str(rest);
+}
+
+/// A markup hole JS printed as written, an element its `{/* prettier-ignore */}` suppresses, goes back to its source as written:
+/// `<oxfmt_js_{i}_></oxfmt_js_{i}_>` and `<oxfmt_js_{i}_ />` an element's, `oxfmt_js_{i}_` an attribute's.
+/// No code of the user's holds a hole's name, and a hole JS writes leaves none in a text.
+fn restore_holes<'a>(
+    ir: ArenaVec<'a, FormatElement<'a>>,
+    written: &[&'a str],
+    f: &HtmlishFormatter<'_, 'a>,
+) -> ArenaVec<'a, FormatElement<'a>> {
+    let hole = JsInAstroExpression::MARKUP_HOLE;
+    let allocator = f.allocator();
+    let indent_width = f.options().indent_width();
+    map_text_in_ir(ir, allocator, &mut |text, out| {
+        if !hole.is_in(text) {
+            return false;
+        }
+        // Only the holes the text names, each a few forms: a suppressed node's text holds few
+        let mut restored = Cow::Borrowed(text);
+        for piece in hole.pieces(text) {
+            let PlaceholderPiece::Index(index) = piece else { continue };
+            let Some(source) = written.get(index) else { continue };
+            let name = format!("{}{index}{}", hole.prefix, hole.suffix);
+            for form in [format!("<{name}></{name}>"), format!("<{name} />"), name] {
+                if restored.contains(form.as_str()) {
+                    restored = Cow::Owned(restored.cow_replace(form.as_str(), source).into_owned());
+                }
+            }
+        }
+        let Cow::Owned(restored) = restored else { return false };
+        out.push(FormatElement::text(allocator.alloc_str(&restored), indent_width));
+        true
+    })
 }
 
 /// The output's text as the template holds it: escaped characters and comment words back.
@@ -161,14 +200,18 @@ pub fn write_template<'a>(t: &'a Tree<'a>, skip: usize, f: &mut HtmlishFormatter
     let to = source.len() as u32;
     let mut s = State::new(f);
     s.children(|s| list(t, None, kids, from, to, s, f));
-    let State { code, runs, markup, words, escaped } = s;
+    let State { code, runs, markup, written, words, escaped } = s;
     let part = JsInAstroExpression {
         position: AstroExpressionPosition::Markup,
         markup_hugs: false,
         tailwind_classes: false,
     };
-    if let Some(ir) = dispatch_js(code.into_str(), Some(&part), &markup, &runs, f) {
+    let code = code.into_str();
+    // JS prints as written only what a suppression comment ignores
+    let suppresses = code.contains("prettier-ignore") || code.contains("oxfmt-ignore");
+    if let Some(ir) = dispatch_js(code, Some(&part), &markup, &runs, f) {
         let ir = if escaped { unescape(ir, &words, f) } else { ir };
+        let ir = if suppresses { restore_holes(ir, &written, f) } else { ir };
         // The JS holds this host's markup at its holes (`markup_ir`)
         write!(f, group(&host_frame(&format_ir(ir))));
     } else {
@@ -179,7 +222,7 @@ pub fn write_template<'a>(t: &'a Tree<'a>, skip: usize, f: &mut HtmlishFormatter
 /// Writes node `id` as a markup hole, formatted by this.
 fn hole<'a>(t: &'a Tree<'a>, id: NodeId, s: &mut State<'a>, f: &mut HtmlishFormatter<'_, 'a>) {
     let ir = markup_ir(f, |f| write_child(t, id, f));
-    s.hole(ir, has_end_tag(t, id));
+    s.hole(ir, has_end_tag(t, id), t[id].span.slice(t.source()));
 }
 
 /// The IR of a markup hole: this host's, which JS writes at the hole (`host_part`)
@@ -212,7 +255,7 @@ fn node<'a>(t: &'a Tree<'a>, id: NodeId, s: &mut State<'a>, f: &mut HtmlishForma
                         text(Span::new(t[id].span.start, end).slice(source).trim_ascii_end())
                     );
                 });
-                s.hole(ir, has_end_tag(t, id));
+                s.hole(ir, has_end_tag(t, id), t[id].span.slice(source));
                 return;
             }
             s.code.push_str("<");
@@ -222,7 +265,7 @@ fn node<'a>(t: &'a Tree<'a>, id: NodeId, s: &mut State<'a>, f: &mut HtmlishForma
                 // One JSX cannot read is a hole this writes (`@click="a"`, `{a}`, `` a=`b` ``, a comment)
                 if !attribute_reads_as_jsx(t, id, attribute) {
                     let ir = markup_ir(f, |f| attribute::write_attribute(t, id, attribute, f));
-                    s.markup(ir);
+                    s.markup(ir, attribute.span().slice(source));
                     continue;
                 }
                 let attribute_name = attribute.name.slice(source);
