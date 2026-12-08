@@ -22,7 +22,9 @@ pub struct TailwindAttributes<'a> {
 impl<'a> TailwindAttributes<'a> {
     pub fn new(allocator: &'a Allocator, listed: &[String], variant: HtmlishVariant) -> Self {
         let mut names = ArenaVec::from_iter_in(["class"], &allocator);
-        // Astro's are JSX's too, as its `jsx` template's JS reads them
+        // Astro's are JSX's too, as its `jsx` template's JS reads them.
+        // An HTML element's `className` is no class in Astro (it renders as the attribute `classname`), and still sorts:
+        // the names are `sortTailwindcss`'s (prettier-plugin-tailwindcss's defaults per parser, and the listed ones), whatever HTML makes of them
         if variant == HtmlishVariant::Astro {
             names.push("className");
         }

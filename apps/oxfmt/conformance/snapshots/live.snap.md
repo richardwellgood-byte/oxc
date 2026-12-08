@@ -269,8 +269,10 @@
 - [externals/plugin-astro/basic/html-style-attribute/input.astro](diffs/astro/externals__plugin-astro__basic__html-style-attribute__input.astro.md)
   - apps/oxfmt/DIVERGENCES.md#astro-jsx-attribute-values-formatted
 - [externals/plugin-astro/options/option-astro-compress-html-html/input.astro](diffs/astro/externals__plugin-astro__options__option-astro-compress-html-html__input.astro.md)
+  - crates/oxc_formatter_htmlish/DIVERGENCES.md#astro-dropped-whitespace-only-child
   - apps/oxfmt/DIVERGENCES.md#astro-jsx-attribute-values-formatted
 - [externals/plugin-astro/options/option-astro-compress-html-none/input.astro](diffs/astro/externals__plugin-astro__options__option-astro-compress-html-none__input.astro.md)
+  - crates/oxc_formatter_htmlish/DIVERGENCES.md#astro-dropped-whitespace-only-child
   - apps/oxfmt/DIVERGENCES.md#astro-jsx-attribute-values-formatted
 - [externals/plugin-astro/options/option-html-whitespace-sensitivity-ignore-component/input.astro](diffs/astro/externals__plugin-astro__options__option-html-whitespace-sensitivity-ignore-component__input.astro.md)
   - apps/oxfmt/DIVERGENCES.md#astro-jsx-component-text-edges
@@ -292,11 +294,13 @@
   - crates/oxc_formatter/DIVERGENCES.md#suppressed-terminator-per-semi
 - [externals/plugin-astro/other/slot-empty-container-html/input.astro](diffs/astro/externals__plugin-astro__other__slot-empty-container-html__input.astro.md)
   - crates/oxc_formatter_htmlish/DIVERGENCES.md#comment-only-element-edges
+  - crates/oxc_formatter_htmlish/DIVERGENCES.md#astro-dropped-whitespace-only-child
   - crates/oxc_formatter_htmlish/DIVERGENCES.md#astro-empty-slot-whitespace
 - [externals/plugin-astro/other/slot-empty-container-jsx/input.astro](diffs/astro/externals__plugin-astro__other__slot-empty-container-jsx__input.astro.md)
   - crates/oxc_formatter_htmlish/DIVERGENCES.md#astro-empty-slot-whitespace
 - [externals/plugin-astro/other/slot-empty-container/input.astro](diffs/astro/externals__plugin-astro__other__slot-empty-container__input.astro.md)
   - crates/oxc_formatter_htmlish/DIVERGENCES.md#comment-only-element-edges
+  - crates/oxc_formatter_htmlish/DIVERGENCES.md#astro-dropped-whitespace-only-child
   - crates/oxc_formatter_htmlish/DIVERGENCES.md#astro-empty-slot-whitespace
 - [externals/plugin-astro/other/srcset-commas/input.astro](diffs/astro/externals__plugin-astro__other__srcset-commas__input.astro.md)
   - apps/oxfmt/DIVERGENCES.md#astro-jsx-attribute-values-formatted
@@ -311,7 +315,7 @@
 - [externals/plugin-astro/styles/with-sass/input.astro](diffs/astro/externals__plugin-astro__styles__with-sass__input.astro.md)
   - apps/oxfmt/DIVERGENCES.md#astro-style-lang-sass
 
-### Option 2: 685/751 (91.21%)
+### Option 2: 681/751 (90.68%)
 
 ```json
 {"printWidth":120,"singleQuote":true,"semi":false,"astroAllowShorthand":true,"astroCompressHTML":"html","astro":{"allowShorthand":true,"compressHTML":"html"}}
@@ -403,10 +407,18 @@
 - [externals/plugin-astro/basic/html-class-attribute-with-line-breaks/input.astro](diffs/astro/externals__plugin-astro__basic__html-class-attribute-with-line-breaks__input.astro.md)
   - crates/oxc_formatter_htmlish/DIVERGENCES.md#astro-class-on-one-line
   - apps/oxfmt/DIVERGENCES.md#astro-jsx-attribute-values-formatted
+- [externals/plugin-astro/basic/html-custom-elements/input.astro](diffs/astro/externals__plugin-astro__basic__html-custom-elements__input.astro.md)
+  - crates/oxc_formatter_htmlish/DIVERGENCES.md#astro-dropped-whitespace-only-child
 - [externals/plugin-astro/basic/inline-whitespace/input.astro](diffs/astro/externals__plugin-astro__basic__inline-whitespace__input.astro.md)
   - crates/oxc_formatter_htmlish/DIVERGENCES.md#astro-plugin-html-printer
 - [externals/plugin-astro/options/option-astro-allow-shorthand-false/input.astro](diffs/astro/externals__plugin-astro__options__option-astro-allow-shorthand-false__input.astro.md)
   - crates/oxc_formatter_htmlish/DIVERGENCES.md#astro-plugin-html-printer
+- [externals/plugin-astro/options/option-astro-compress-html-html/input.astro](diffs/astro/externals__plugin-astro__options__option-astro-compress-html-html__input.astro.md)
+  - crates/oxc_formatter_htmlish/DIVERGENCES.md#astro-dropped-whitespace-only-child
+  - apps/oxfmt/DIVERGENCES.md#astro-jsx-attribute-values-formatted
+- [externals/plugin-astro/options/option-astro-compress-html-none/input.astro](diffs/astro/externals__plugin-astro__options__option-astro-compress-html-none__input.astro.md)
+  - crates/oxc_formatter_htmlish/DIVERGENCES.md#astro-dropped-whitespace-only-child
+  - apps/oxfmt/DIVERGENCES.md#astro-jsx-attribute-values-formatted
 - [externals/plugin-astro/options/option-html-whitespace-sensitivity-css/input.astro](diffs/astro/externals__plugin-astro__options__option-html-whitespace-sensitivity-css__input.astro.md)
   - crates/oxc_formatter_htmlish/DIVERGENCES.md#astro-plugin-html-printer
 - [externals/plugin-astro/options/option-html-whitespace-sensitivity-ignore/input.astro](diffs/astro/externals__plugin-astro__options__option-html-whitespace-sensitivity-ignore__input.astro.md)
@@ -441,12 +453,16 @@
   - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/plugin-astro/other/slot-empty-container-html/input.astro](diffs/astro/externals__plugin-astro__other__slot-empty-container-html__input.astro.md)
   - crates/oxc_formatter_htmlish/DIVERGENCES.md#comment-only-element-edges
+  - crates/oxc_formatter_htmlish/DIVERGENCES.md#astro-dropped-whitespace-only-child
   - crates/oxc_formatter_htmlish/DIVERGENCES.md#astro-empty-slot-whitespace
 - [externals/plugin-astro/other/slot-empty-container-jsx/input.astro](diffs/astro/externals__plugin-astro__other__slot-empty-container-jsx__input.astro.md)
   - crates/oxc_formatter_htmlish/DIVERGENCES.md#astro-empty-slot-whitespace
 - [externals/plugin-astro/other/slot-empty-container/input.astro](diffs/astro/externals__plugin-astro__other__slot-empty-container__input.astro.md)
   - crates/oxc_formatter_htmlish/DIVERGENCES.md#comment-only-element-edges
+  - crates/oxc_formatter_htmlish/DIVERGENCES.md#astro-dropped-whitespace-only-child
   - crates/oxc_formatter_htmlish/DIVERGENCES.md#astro-empty-slot-whitespace
+- [externals/plugin-astro/other/slots/input.astro](diffs/astro/externals__plugin-astro__other__slots__input.astro.md)
+  - crates/oxc_formatter_htmlish/DIVERGENCES.md#astro-dropped-whitespace-only-child
 - [externals/plugin-astro/styles/format-nested-sass-style-tag-content/input.astro](diffs/astro/externals__plugin-astro__styles__format-nested-sass-style-tag-content__input.astro.md)
   - apps/oxfmt/DIVERGENCES.md#astro-style-lang-sass
 - [externals/plugin-astro/styles/format-nested-style-tag-content/input.astro](diffs/astro/externals__plugin-astro__styles__format-nested-style-tag-content__input.astro.md)

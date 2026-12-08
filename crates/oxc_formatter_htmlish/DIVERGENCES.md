@@ -56,6 +56,34 @@ It applies in every dialect, one template one layout, though Vue's and (by defau
 In Astro's `compressHTML: "html"` and `"none"`, an empty `<slot />` counts as a comment, rendering nothing when no content fills it (`<div class="footer"><slot name="footer" /></div>`);
 in `"jsx"`, JS lays out the template, and its compiler drops the line breaks printed there.
 
+## astro-dropped-whitespace-only-child
+
+- Why: uniform-rule (whitespace the compiler drops prints as none, as an HTML element's lone whitespace under `astro.compressHTML: "html"`, which `prettier-plugin-astro` drops too)
+- Pin: `tests/fixtures/astro/compress-html/whitespace.astro`
+- Conformance:
+  - `externals/plugin-astro/basic/html-custom-elements/input.astro`
+  - `externals/plugin-astro/options/option-astro-compress-html-html/input.astro`
+  - `externals/plugin-astro/options/option-astro-compress-html-none/input.astro`
+  - `externals/plugin-astro/other/slot-empty-container-html/input.astro`
+  - `externals/plugin-astro/other/slot-empty-container/input.astro`
+  - `externals/plugin-astro/other/slots/input.astro`
+
+```astro
+<!-- input, `astro.compressHTML: "html"` -->
+<p>a<slot> </slot><my-el> </my-el><Comp> </Comp></p>
+
+<!-- ours -->
+<p>a<slot></slot><my-el></my-el><Comp></Comp></p>
+
+<!-- prettier -->
+<p>a<slot> </slot><my-el> </my-el><Comp /></p>
+```
+
+The mode decides which whitespace Astro's compiler keeps; what it drops renders nothing, and prints as none:
+an element's only child, a whitespace-only text, under `"html"` (a slot's fallback, a custom element's children too),
+and a component's in every mode (`<Card> </Card>` passes it no slot), but a custom element's (`<my-el>`), which keeps it as an HTML element does under `"jsx"` and `"none"`.
+`prettier-plugin-astro` drops it in an HTML element only. The tag keeps its form (DIVERGENCES.md#astro-tag-form-as-written).
+
 ## astro-empty-slot-whitespace
 
 - Why: uniform-rule (whitespace at a block's edge is free by its CSS display, in every mode and dialect)

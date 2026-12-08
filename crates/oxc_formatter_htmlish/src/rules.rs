@@ -21,10 +21,12 @@ pub struct DialectRules {
     /// Astro's `jsx` (its default `compressHTML`) reads whitespace as JSX does, so JS lays out the template as JSX (`print/astro_jsx.rs`):
     /// whitespace with a line break between two nodes and at an element's edge renders nothing, a same-line one is content.
     pub jsx_template: bool,
-    /// Astro's `html`: a whitespace-only text that is an element's only child renders nothing (`<span> </span>` is `<span></span>`).
-    /// In a slot or a component (`AstroElement`) it still prints, as `prettier-plugin-astro` prints it:
-    /// a slot's fallback, or a component's children the compiler drops, which render nothing either way.
+    /// Astro's `html`: its compiler drops a whitespace-only text that is an element's only child (`<span> </span>` is `<span></span>`),
+    /// a slot's fallback too, so it prints as none.
     pub drops_whitespace_only_child: bool,
+    /// Astro: its compiler drops a component's only child, a whitespace-only text, in every mode (`<Card> </Card>` passes no slot),
+    /// but a custom element's (`<my-el>`), so it prints as none.
+    pub drops_component_whitespace_only_child: bool,
     /// Astro's `html` and `none`: an empty `<slot />` renders nothing as a comment does,
     /// so an element of those and no whitespace keeps its edges glued (DIVERGENCES.md#comment-only-element-edges);
     /// `jsx` drops the line breaks printed there.
@@ -76,6 +78,7 @@ impl DialectRules {
                 && compress_html == AstroCompressHtml::Jsx,
             drops_whitespace_only_child: variant == HtmlishVariant::Astro
                 && compress_html == AstroCompressHtml::Html,
+            drops_component_whitespace_only_child: variant == HtmlishVariant::Astro,
             empty_slot_counts_as_comment: variant == HtmlishVariant::Astro
                 && compress_html != AstroCompressHtml::Jsx,
             expression_markup_hugs: variant == HtmlishVariant::Astro

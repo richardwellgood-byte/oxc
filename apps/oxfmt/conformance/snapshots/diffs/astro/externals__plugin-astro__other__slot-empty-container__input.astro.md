@@ -152,7 +152,7 @@
 ===================================================================
 --- prettier
 +++ oxfmt
-@@ -4,16 +4,18 @@
+@@ -4,19 +4,21 @@
  <div class="aside__content">
    <slot />
  </div>
@@ -174,6 +174,10 @@
    <slot />
    <slot name="x" />
  </div>
+ <span></span>
+ <a></a>
+-<custom-el> </custom-el>
++<custom-el></custom-el>
 
 `````
 
@@ -203,7 +207,7 @@
 </div>
 <span></span>
 <a></a>
-<custom-el> </custom-el>
+<custom-el></custom-el>
 
 `````
 

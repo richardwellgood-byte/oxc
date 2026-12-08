@@ -159,9 +159,14 @@ impl<'a> Tree<'a> {
     }
 
     /// Astro's compiler drops `parent`'s only child, a whitespace-only text:
-    /// in `html` (`DialectRules::drops_whitespace_only_child`) but in a slot or a component, which keep it as the plugin prints it.
+    /// a component's in every mode, but a custom element's (`<my-el>`, which keeps it as an HTML element does),
+    /// any element's in `html` (`DialectRules::drops_whitespace_only_child`).
     pub fn drops_lone_whitespace(&self, parent: NodeId) -> bool {
-        self.rules.drops_whitespace_only_child && self.astro_element(parent) == AstroElement::Html
+        let tag = self.tag(parent);
+        let component = self.astro_element(parent) == AstroElement::Component
+            && (tag.starts_with(|c: char| c.is_ascii_uppercase()) || tag.contains(['.', ':']));
+        (component && self.rules.drops_component_whitespace_only_child)
+            || self.rules.drops_whitespace_only_child
     }
 
     /// What Astro's compiler renders `id` as; [`AstroElement::Html`] for a node that is no element.
