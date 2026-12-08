@@ -33,10 +33,13 @@ pub fn is_children(element: &JSXElement<'_>, f: &JsFormatter<'_, '_>) -> bool {
     })
 }
 
-/// `element` is a hole that hugs the code around it, in no parens ([`crate::JsEmbeddedIn::markup_hugs`]).
+/// `element` is a hole that hugs the code around it, in no parens ([`crate::JsEmbeddedIn::markup_hugs`]);
+/// not one a comment ending its line leads, which goes in parens as JSX's does, so the comment stays on a line of its own before it
+/// (a `// prettier-ignore` keeps its next node).
 pub fn hugs(element: &JSXElement<'_>, f: &JsFormatter<'_, '_>) -> bool {
     f.context().markup_hugs()
         && f.context().markup().is_some_and(|(hole, _)| hole_index(element, hole).is_some())
+        && !f.context().comments().has_leading_own_line_comment(element.span.start)
 }
 
 /// The index `element` names, if it is a hole: an element of no attributes and no children whose whole name is the marker,

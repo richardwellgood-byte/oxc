@@ -5,8 +5,10 @@ use oxc_allocator::{ArenaVec, StringBuilder};
 use oxc_formatter_core::{
     DispatchRequest, DispatchResponse, EmbeddedIr, FormatElement, FormatOptions, InputKind,
     Placeholder, PlaceholderPiece,
-    builders::{group, hard_line_break, host_frame, host_part, space, text},
-    map_text_in_ir, write,
+    builders::{group, hard_line_break, host_frame, host_part, line_suffix_boundary, space, text},
+    map_text_in_ir,
+    spec::is_suppression_comment,
+    write,
 };
 use oxc_htmlish_parser::Span;
 use oxc_htmlish_parser::ast::{
@@ -151,6 +153,18 @@ pub(super) fn prop_sorts_classes(t: &Tree<'_>, name: &str, value: &str) -> bool 
     t.tailwind().is_some_and(|tailwind| tailwind.holds(name)) && !value.contains('\\')
 }
 
+/// `code` ends in a suppression comment (`// prettier-ignore`, `/* prettier-ignore */`), whitespace aside.
+pub(super) fn ends_in_suppression_comment(code: &str) -> bool {
+    let code = code.trim_end();
+    let comment = if code.ends_with("*/") {
+        code.rfind("/*").map(|at| &code[at..])
+    } else {
+        let line = code.rsplit('\n').next().unwrap_or(code);
+        line.find("//").map(|at| &line[at..])
+    };
+    comment.is_some_and(is_suppression_comment)
+}
+
 /// The frontmatter, `---` through `---`, its code a TSX module (as Astro's compiler reads it);
 /// as written where `skipFrontmatter` asks, or with no dispatcher.
 pub fn write_frontmatter<'a>(
@@ -275,8 +289,9 @@ pub fn write_expression<'a>(
         tailwind_classes,
     };
     if let Some(ir) = format_expression(t, id, expression, part, f) {
-        // The JS holds this host's markup at its holes (`host_part`)
-        write!(f, group(&host_frame(&format_ir(ir))));
+        // The JS holds this host's markup at its holes (`host_part`);
+        // a line comment it defers to the end of its line ends before the `}`, as in a JSX container
+        write!(f, [group(&host_frame(&format_ir(ir))), line_suffix_boundary()]);
     } else {
         write!(f, text(expression.code.slice(t.source())));
     }
@@ -317,7 +332,10 @@ fn format_expression<'a>(
     let mut at = code.start;
     for chunk in t.chunks(id) {
         let span = t[chunk].span;
-        runs.copy(&mut built, source, Span::new(at, span.start));
+        let before = Span::new(at, span.start);
+        runs.copy(&mut built, source, before);
+        // Markup a suppression comment ignores (`// prettier-ignore`) as written, however JS binds the comment
+        let ignored = ends_in_suppression_comment(before.slice(source));
         HOLE.write(&mut built, markup.len());
         let chunk_source = span.slice(source);
         for _ in 0..chunk_source.matches('\n').count() {
@@ -325,9 +343,20 @@ fn format_expression<'a>(
         }
         built.push_str(HOLE_END);
         written.push(chunk_source);
-        // This host's IR, which JS writes at the hole (`host_part`)
+        // This host's IR, which JS writes at the hole (`host_part`):
+        // a line comment JS defers to the end of its line ends before it, not inside the markup
         let ir = f.format_to_vec(|f| {
-            write!(f, host_part(&group(&format_with(|f| write_children(t, chunk, false, f)))));
+            write!(
+                f,
+                [
+                    line_suffix_boundary(),
+                    host_part(&group(&format_with(|f| if ignored {
+                        write!(f, text(chunk_source));
+                    } else {
+                        write_children(t, chunk, false, f);
+                    })))
+                ]
+            );
         });
         markup.push(ir.into_arena_slice());
         at = span.end;

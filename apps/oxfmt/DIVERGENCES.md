@@ -1957,7 +1957,8 @@ Under `"html"` and `"none"` an attribute's quote is HTML's rule's, `"` unless th
 ```
 
 The template lays out in the language its mode reads it in, HTML under `"html"` / `"none"` and JSX under `"jsx"`, and so does the markup in a `{}`, every element alike:
-under `"html"` / `"none"` it hugs the code around it, in no parens, as HTML has none (`JsEmbeddedIn::markup_hugs`; its `<` stays on the line of the code before it, `return <div`);
+under `"html"` / `"none"` it hugs the code around it, in no parens, as HTML has none (`JsEmbeddedIn::markup_hugs`; its `<` stays on the line of the code before it, `return <div`),
+but where a comment ending its line leads it, which goes in parens so that the comment keeps its line and its next node (a `// prettier-ignore` the markup);
 under `"jsx"` it goes in parens when it breaks, as JSX's does.
 `prettier-plugin-astro` picks a printer by node instead: under `"html"` / `"none"`, an element with children by Prettier's HTML printer, in no parens,
 an element of no children or a fragment `<>` by its JSX printer, in parens when it breaks, and in parens in an arrow's body even where it fits (`(t) => (⏎<Tag {...t} />⏎)`);
