@@ -1687,43 +1687,13 @@ the parens clear it in a child and a prop; in an attribute value, where they wou
 Rare in Astro projects (GitHub code search, 2026-10: about 350 files in 72 repos, vs 29k for `lang="scss"`).
 Not tested but `oxc-css-parser` already parses it, so we can add Sass support for `oxc_formatter_css` in the future.
 
-## astro-html-mode-script-block-comment
-
-- Why: cost
-- Pin: `conformance/fixtures/astro/compress-html/script-block-comment.astro`
-- Conformance:
-  - `externals/astrowind/components/common/Intersect.astro`
-- Drop when: Astro formats natively (`oxc_formatter_htmlish`), with no Prettier Doc around the `<script>`'s
-
-```astro
-<!-- input, `astro.compressHTML: "html"` -->
-<script>
-  /* c */
-  class A {}
-</script>
-
-<!-- ours -->
-<script>
-  /* c */ class A {}
-</script>
-
-<!-- prettier -->
-<script>
-  /* c */
-  class A {}
-</script>
-```
-
-A block comment on its own line is followed by a line that breaks only when its group does (`oxc_formatter`'s leading comments, so `f(/* c */⏎a)` can join);
-among statements nothing is flat in `oxc_formatter`'s own printing, so it breaks there.
-`prettier-plugin-astro` in `html` mode puts the `<script>`'s Doc, which `prettier-plugin-oxfmt` returns, in a `fill`, where the line measures flat and prints a space.
-Matching would mean telling the Doc bridge which lines no group around them can make flat; the bridge goes away when Astro formats natively.
-Layout only (the comment still leads the statement), and only a top-level block comment on its own line in `html` mode.
-
 ## astro-jsx-multiple-roots
 
 - Why: semantics
 - Pin: `conformance/fixtures/astro/jsx/multiple-roots.astro`, `conformance/fixtures/astro/compress-html/multiple-roots.astro`
+- Conformance:
+  - `externals/plugin-astro/other/expression-multiple-roots-stress/input.astro`
+  - `externals/plugin-astro/other/expression-multiple-roots/input.astro`
 
 ```astro
 <!-- input -->
@@ -1752,6 +1722,9 @@ JS lays them out as the children of an element printing no tags (`JsEmbeddedIn::
 
 - Why: semantics (withastro/compiler-rs#216, withastro/compiler-rs#222)
 - Pin: `conformance/fixtures/astro/jsx/component-text-edges.astro`
+- Conformance:
+  - `externals/plugin-astro/options/option-html-whitespace-sensitivity-ignore-component/input.astro`
+  - `externals/plugin-astro/other/dotted-component-name/input.astro`
 
 ```astro
 <!-- input -->
@@ -1784,6 +1757,44 @@ JS keeps a text's edges as written by the element's name (`JsEmbeddedIn::reads_r
 
 - Why: uniform-rule (same construct, same output: an element with children, which `prettier-plugin-astro` prints in no parens)
 - Pin: `conformance/fixtures/astro/compress-html/markup-parens.astro`
+- Conformance:
+  - `externals/astro-examples/starlog/src/pages/index.astro`
+  - `externals/astro-starlight/src/components/Head.astro`
+  - `externals/astro-starlight/src/components/Hero.astro`
+  - `externals/astro-starlight/src/components/PageSidebar.astro`
+  - `externals/astro-starlight/src/components/Select.astro`
+  - `externals/astro-starlight/src/components/SiteTitle.astro`
+  - `externals/astro-starlight/src/components/SocialIcons.astro`
+  - `externals/astrowind/components/blog/Grid.astro`
+  - `externals/astrowind/components/blog/Headline.astro`
+  - `externals/astrowind/components/blog/ListItem.astro`
+  - `externals/astrowind/components/blog/SinglePost.astro`
+  - `externals/astrowind/components/blog/Tags.astro`
+  - `externals/astrowind/components/common/Image.astro`
+  - `externals/astrowind/components/ui/Headline.astro`
+  - `externals/astrowind/components/ui/Timeline.astro`
+  - `externals/astrowind/components/widgets/Content.astro`
+  - `externals/astrowind/components/widgets/Footer.astro`
+  - `externals/astrowind/components/widgets/Header.astro`
+  - `externals/astrowind/components/widgets/Hero.astro`
+  - `externals/astrowind/components/widgets/Hero2.astro`
+  - `externals/astrowind/components/widgets/HeroText.astro`
+  - `externals/fulldev-ui/components/blocks/header-4.astro`
+  - `externals/fulldev-ui/components/blocks/header-5.astro`
+  - `externals/fulldev-ui/components/blocks/sidebar-1.astro`
+  - `externals/fulldev-ui/components/style-preview.astro`
+  - `externals/fulldev-ui/components/ui/avatar/avatar-image.astro`
+  - `externals/fulldev-ui/components/ui/combobox/combobox-input.astro`
+  - `externals/fulldev-ui/components/ui/icon/icon.astro`
+  - `externals/fulldev-ui/components/ui/resizable/resizable-handle.astro`
+  - `externals/fulldev-ui/components/ui/slider/slider.astro`
+  - `externals/fulldev-ui/components/ui/tabs/tabs-list.astro`
+  - `externals/fulldev-ui/components/ui/video/video.astro`
+  - `externals/plugin-astro/other/expression-multiple-roots-stress/input.astro`
+  - `externals/plugin-astro/other/expression-multiple-roots/input.astro`
+  - `externals/plugin-astro/other/non-jsx-compatible-characters/input.astro`
+  - `externals/plugin-astro/other/self-closing-script-expression/input.astro`
+  - `externals/plugin-astro/other/shorthand-in-expression/input.astro`
 
 ```astro
 <!-- input, `astro.compressHTML: "html"` -->
@@ -1815,6 +1826,15 @@ Ours prints every one as the HTML it is, hugging the code around it (`JsEmbedded
 
 - Why: uniform-rule (same construct, same output: the attribute in a `.html` file, whose value Prettier formats)
 - Pin: `conformance/fixtures/astro/jsx/attribute-values.astro`, `conformance/fixtures/astro/compress-html/attribute-values.astro`
+- Conformance:
+  - `externals/fulldev-ui/components/ui/sheet/sheet-content.astro`
+  - `externals/plugin-astro/basic/html-class-attribute-with-line-breaks/input.astro`
+  - `externals/plugin-astro/basic/html-srcset-attribute/input.astro`
+  - `externals/plugin-astro/basic/html-style-attribute/input.astro`
+  - `externals/plugin-astro/options/option-astro-compress-html-html/input.astro`
+  - `externals/plugin-astro/options/option-astro-compress-html-none/input.astro`
+  - `externals/plugin-astro/other/srcset-commas/input.astro`
+  - `externals/plugin-astro/other/style-attribute-quotes/input.astro`
 
 ```astro
 <!-- input -->
@@ -1846,6 +1866,8 @@ A prop prints as written in every mode (`<Card style="color:red" />`, crates/oxc
 
 - Why: uniform-rule (same construct, same output: Vue's `{{ }}` in `pre`, which Prettier formats)
 - Pin: `conformance/fixtures/astro/jsx/pre-expression.astro`
+- Conformance:
+  - `externals/astro-examples/framework-alpine/src/components/Counter.astro`
 
 ```astro
 <!-- input -->
@@ -1865,6 +1887,8 @@ A `{}` in `pre`-like content (`pre`, `textarea`) formats as elsewhere: its sourc
 
 - Why: uniform-rule (same construct, same output: a `<div>` in a `{}`, which `prettier-plugin-astro` puts in parens)
 - Pin: `conformance/fixtures/astro/jsx/script-in-expression.astro`
+- Conformance:
+  - `externals/astro-starlight/src/user-components/Tabs.astro`
 
 ```astro
 <!-- input -->
@@ -1890,6 +1914,8 @@ In `astro.compressHTML: "jsx"`, markup in a `{}` that breaks goes in parens, as 
 
 - Why: uniform-rule (same construct, same output: a `{}` in `astro.compressHTML: "jsx"`, which `prettier-plugin-astro` lays out by JSX's container rule)
 - Pin: `conformance/fixtures/astro/compress-html/markup-parens.astro`
+- Conformance:
+  - `externals/plugin-astro/other/expression-in-inline-tag/input.astro`
 
 ```astro
 <!-- input, `astro.compressHTML: "html"` -->
@@ -1923,6 +1949,8 @@ In `html`, where whitespace around it renders, ours keeps it glued to the tags; 
 
 - Why: uniform-rule (same construct, same output: a `<script src>` body of a `.html` file, which Prettier prints as written)
 - Pin: `conformance/fixtures/astro/jsx/script-src.astro`
+- Conformance:
+  - `externals/plugin-astro/other/script-typescript/input.astro`
 
 ```astro
 <!-- input -->

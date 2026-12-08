@@ -116,7 +116,7 @@ so no statement rule applies to it (no `;`, no ASI guard):
 - A root the host reads as statements (`ExpressionRoot::reads_as_statements`) starts one, as an expression statement does (`parentheses::expression::starts_statement`):
   a leading `{`, `function`, `class` or `let[` prints in parens
 
-For now, Svelte and Astro are hosted (formatted) by Prettier, but `<script>` goes through `prettier-plugin-oxfmt` (`format_with_session`). See `apps/oxfmt` in details.
+For now, Svelte is hosted (formatted) by Prettier, but `<script>` goes through `prettier-plugin-oxfmt` (`format_with_session`). See `apps/oxfmt` in details.
 
 ## Comments
 

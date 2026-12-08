@@ -11,10 +11,8 @@
 
 `````astro
 {list.map((x) => (
-  <>
-    <li>{x}</li>
-    <li>{x}</li>
-  </>
+  <li>{x}</li>
+  <li>{x}</li>
 ))}
 
 `````

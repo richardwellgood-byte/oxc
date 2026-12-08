@@ -14,7 +14,8 @@
 
 `````astro
 <script>
-  /* c */ class A {}
+  /* c */
+  class A {}
 </script>
 
 `````

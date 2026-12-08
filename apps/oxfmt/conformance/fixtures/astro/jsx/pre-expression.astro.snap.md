@@ -10,6 +10,6 @@
 ## `{"printWidth":80,"astro":{}}`
 
 `````astro
-<pre x-text="count">{ initialCount }</pre>
+<pre x-text="count">{initialCount}</pre>
 
 `````

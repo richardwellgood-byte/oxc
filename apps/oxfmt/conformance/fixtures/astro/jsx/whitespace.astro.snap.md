@@ -43,14 +43,16 @@
 </p>
 <div></div>
 <div></div>
-<Button>Code</Button>
+<Button>
+  Code
+</Button>
 <Comp>
   <b>x</b>
   <i>y</i>
 </Comp>
-<Comp>
-  a<b>x</b>b
-</Comp>
+<Comp>a
+  <b>x</b>
+  b</Comp>
 <div class="mx-auto flex w-full max-w-[84rem] flex-col gap-10 sm:flex-row sm:items-start sm:justify-between">
   x
 </div>

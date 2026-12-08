@@ -13,7 +13,7 @@
 
 `````astro
 <script src="./a.js">
-  const p = { x: 0 };
+  const p = {x:0}
 </script>
 
 `````

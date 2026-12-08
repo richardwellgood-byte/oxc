@@ -47,7 +47,10 @@ const x = "a";
 <Card class={`flex p-4 ${x}`} />
 <Card class:list={["flex p-4"]} />
 <Card myClassProp={"flex p-4"} />
-<Card class="p-\ 4 z-1 flex" />
+<Card
+  class="z-1 p-\
+4 flex"
+/>
 
 `````
 
@@ -72,6 +75,9 @@ const x = "a";
 <Card class={`flex p-4 ${x}`} />
 <Card class:list={["flex p-4"]} />
 <Card myClassProp={"flex p-4"} />
-<Card class="p-\ 4 z-1 flex" />
+<Card
+  class="z-1 p-\
+4 flex"
+/>
 
 `````

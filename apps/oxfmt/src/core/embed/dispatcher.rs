@@ -223,7 +223,7 @@ impl ResolvedDispatchConfig {
     }
 
     /// [`Self::prettier_options`] for one `language`: its parser, plus the payload of the plugin it needs.
-    /// `None` when that plugin is not enabled (svelte / astro without the config key): the part stays as-is.
+    /// `None` when that plugin is not enabled (svelte without the config key): the part stays as-is.
     pub fn prettier_options_for(&self, language: PrettierLanguage) -> Option<serde_json::Value> {
         if language.missing_plugin(&self.config).is_some() {
             return None;
@@ -650,6 +650,7 @@ mod tests {
             "vue",
             "angular-html",
             "angular",
+            "astro",
         ] {
             let text = match language {
                 "graphql" | "gql" => "{ a }",
@@ -660,6 +661,7 @@ mod tests {
                 "html" => "<p>  a  </p>",
                 "vue" => "<template><p>{{ a }}</p></template>",
                 "angular-html" | "angular" => "<p>{{ a }}</p>",
+                "astro" => "---\nconst  a=1\n---\n<p>{a}</p>",
                 _ => "a  =  1",
             };
             let response = session.dispatch(DispatchRequest {

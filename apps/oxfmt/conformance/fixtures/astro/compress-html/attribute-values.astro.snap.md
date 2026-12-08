@@ -11,7 +11,7 @@
 ## `{"printWidth":80,"astro":{"compressHTML":"html"}}`
 
 `````astro
-<div onclick="f( )" style="color: red"></div>
-<iframe allow="camera;   microphone"></iframe>
+<div onclick="f()" style="color: red"></div>
+<iframe allow="camera; microphone"></iframe>
 
 `````

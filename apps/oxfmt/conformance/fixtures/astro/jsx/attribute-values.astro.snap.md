@@ -12,12 +12,7 @@
 ## `{"printWidth":80,"astro":{}}`
 
 `````astro
-<div
-  style="color:red"
-  onclick="f( )"
-  class="a b
-		c"
->
+<div style="color: red" onclick="f()" class="a b c">
   x
 </div>
 <Card style="color:red" />

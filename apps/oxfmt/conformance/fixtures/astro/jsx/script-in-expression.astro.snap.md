@@ -10,8 +10,10 @@
 ## `{"printWidth":80,"astro":{}}`
 
 `````astro
-{c && <script is:inline>
-  foo();
-</script>}
+{c && (
+  <script is:inline>
+    foo();
+  </script>
+)}
 
 `````

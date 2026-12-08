@@ -29,6 +29,9 @@ which changes what `pre` renders and what `textarea` submits.
 
 - Why: semantics (an element of comments only and no whitespace matches `:empty`)
 - Pin: `tests/fixtures/html/comment-only-element-edges.html`
+- Conformance:
+  - `externals/plugin-astro/other/slot-empty-container-html/input.astro`
+  - `externals/plugin-astro/other/slot-empty-container/input.astro`
 
 ```html
 <!-- input -->
@@ -57,6 +60,10 @@ in `"jsx"`, JS lays out the template, and its compiler drops the line breaks pri
 
 - Why: uniform-rule (same construct, same output: `{x}` and `<Comp />`, which `prettier-plugin-astro` drops the whitespace around)
 - Pin: `tests/fixtures/astro/compress-html/whitespace.astro`
+- Conformance:
+  - `externals/plugin-astro/other/slot-empty-container-html/input.astro`
+  - `externals/plugin-astro/other/slot-empty-container-jsx/input.astro`
+  - `externals/plugin-astro/other/slot-empty-container/input.astro`
 
 ```astro
 <!-- input, `astro.compressHTML: "html"` -->
@@ -79,6 +86,9 @@ the element matches `:empty` then, in both outputs alike, and keeping the whites
 
 - Why: uniform-rule (same construct, same output: an empty element of a `.vue` or `.html` file, which Prettier prints as written)
 - Pin: `tests/fixtures/astro/compress-html/tag-form.astro`
+- Conformance:
+  - `externals/plugin-astro/other/directive/input.astro`
+  - `externals/plugin-astro/other/preserve-tag-case/input.astro`
 
 ```astro
 <!-- input, `astro.compressHTML: "html"` -->
@@ -109,6 +119,8 @@ Prettier's JSX and HTML printers keep the form as written. A file the plugin for
 
 - Why: uniform-rule (same construct, same output: a class list of a `.html` or `.vue` file, which Prettier prints on one line)
 - Pin: `tests/fixtures/astro/compress-html/class.astro`
+- Conformance:
+  - `externals/plugin-astro/basic/html-class-attribute-with-line-breaks/input.astro`
 
 ```astro
 <!-- input, `astro.compressHTML: "html"` -->
@@ -132,6 +144,21 @@ A class list prints its names one space apart, in every mode as in every dialect
 
 - Why: uniform-rule (same construct, same output: the same markup in a `.html` file, which Prettier prints as ours; a `{}`, Vue's `{{ }}`)
 - Pin: `tests/fixtures/astro/compress-html/html-printer.astro`
+- Conformance:
+  - `externals/astro-starlight/src/components/AnchorHeading.astro`
+  - `externals/astrowind/pages/homes/mobile-app.astro`
+  - `externals/astrowind/pages/homes/personal.astro`
+  - `externals/astrowind/pages/homes/saas.astro`
+  - `externals/astrowind/pages/index.astro`
+  - `externals/fulldev-ui/components/ui/textarea/textarea.astro`
+  - `externals/plugin-astro/basic/inline-whitespace/input.astro`
+  - `externals/plugin-astro/options/option-astro-allow-shorthand-false/input.astro`
+  - `externals/plugin-astro/options/option-html-whitespace-sensitivity-css/input.astro`
+  - `externals/plugin-astro/options/option-html-whitespace-sensitivity-ignore/input.astro`
+  - `externals/plugin-astro/options/option-html-whitespace-sensitivity-strict/input.astro`
+  - `externals/plugin-astro/other/binary-expression/input.astro`
+  - `externals/plugin-astro/other/clean-self-closing/input.astro`
+  - `externals/plugin-astro/other/format-with-cursor-position/input.astro`
 
 ```astro
 <!-- input, `astro.compressHTML: "html"` -->
@@ -272,6 +299,8 @@ Markdown keeps it the same way (crates/oxc_formatter_markdown/DIVERGENCES.md#cj-
 
 - Why: uniform-rule (same construct, same output: the doctype of a `.html` file, which Prettier lowercases)
 - Pin: `tests/fixtures/html/doctype-case.hta`, `tests/fixtures/vue/doctype-in-vue.vue`
+- Conformance:
+  - `externals/plugin-astro/other/doctype-with-extra-attributes/input.astro`
 
 ```html
 <!-- input (an .hta file) -->
@@ -437,6 +466,7 @@ Prettier prints `class` and `srcset` in its embed step, which `off` skips togeth
   - `externals/prettier/misc/embedded-language-formatting/in-html/test.html`
   - `externals/prettier/vue/multiparser/unknown/unknown.vue`
   - `externals/prettier/vue/vue/interpolations.vue`
+  - `externals/plugin-astro/styles/format-nested-style-tag-content/input.astro`
 
 ```html
 <!-- input (a body that does not format: `embeddedLanguageFormatting: off`, an unknown type, a parse failure) -->
@@ -677,6 +707,8 @@ where Prettier prints the parent's `/>` after it too (`<b><!-- prettier-ignore -
 
 - Why: invariant
 - Pin: `tests/fixtures/html/line-break-before-borrowed-end.html`, `tests/fixtures/html/strict/line-break-before-borrowed-end.html`
+- Conformance:
+  - `externals/astro-examples/basics/src/components/Welcome.astro`
 
 ```html
 <!-- input -->

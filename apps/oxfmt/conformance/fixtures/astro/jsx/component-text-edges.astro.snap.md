@@ -13,9 +13,10 @@
 ## `{"printWidth":80,"astro":{}}`
 
 `````astro
-<Button>Code</Button>
+<Button>
+  Code
+</Button>
 <Comp>
-  {" "}
   a <b>x</b>
 </Comp>
 
