@@ -241,7 +241,7 @@
 
 ## astro
 
-### Option 1: 721/751 (96.01%)
+### Option 1: 722/751 (96.14%)
 
 ```json
 {"printWidth":80,"astro":{}}
@@ -250,9 +250,9 @@
 - [externals/astro-examples/advanced-routing/src/layouts/Layout.astro](diffs/astro/externals__astro-examples__advanced-routing__src__layouts__Layout.astro.md)
   - crates/oxc_formatter_css/DIVERGENCES.md#signed-value-resplit
 - [externals/astro-examples/framework-alpine/src/components/Counter.astro](diffs/astro/externals__astro-examples__framework-alpine__src__components__Counter.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-pre-expression-formatted
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-code-as-js
 - [externals/astro-starlight/src/user-components/Tabs.astro](diffs/astro/externals__astro-starlight__src__user-components__Tabs.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-jsx-script-in-expression
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/astrowind/components/common/Metadata.astro](diffs/astro/externals__astrowind__components__common__Metadata.astro.md)
   - crates/oxc_formatter/DIVERGENCES.md#union-annotation-flat-retry
 - [externals/astrowind/pages/[...blog]/index.astro](diffs/astro/externals__astrowind__pages__[...blog]__index.astro.md)
@@ -282,16 +282,14 @@
   - apps/oxfmt/DIVERGENCES.md#astro-jsx-component-text-edges
 - [externals/plugin-astro/other/expression-multiple-roots-stress/input.astro](diffs/astro/externals__plugin-astro__other__expression-multiple-roots-stress__input.astro.md)
   - apps/oxfmt/DIVERGENCES.md#astro-jsx-multiple-roots
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/plugin-astro/other/expression-multiple-roots/input.astro](diffs/astro/externals__plugin-astro__other__expression-multiple-roots__input.astro.md)
   - apps/oxfmt/DIVERGENCES.md#astro-jsx-multiple-roots
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/plugin-astro/other/preserve-tag-case/input.astro](diffs/astro/externals__plugin-astro__other__preserve-tag-case__input.astro.md)
   - crates/oxc_formatter_htmlish/DIVERGENCES.md#astro-tag-form-as-written
 - [externals/plugin-astro/other/prettier-ignore-js/input.astro](diffs/astro/externals__plugin-astro__other__prettier-ignore-js__input.astro.md)
   - crates/oxc_formatter/DIVERGENCES.md#suppressed-terminator-per-semi
-- [externals/plugin-astro/other/script-typescript/input.astro](diffs/astro/externals__plugin-astro__other__script-typescript__input.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-script-src-body-as-written
 - [externals/plugin-astro/other/slot-empty-container-html/input.astro](diffs/astro/externals__plugin-astro__other__slot-empty-container-html__input.astro.md)
   - crates/oxc_formatter_htmlish/DIVERGENCES.md#comment-only-element-edges
   - crates/oxc_formatter_htmlish/DIVERGENCES.md#astro-empty-slot-whitespace
@@ -313,7 +311,7 @@
 - [externals/plugin-astro/styles/with-sass/input.astro](diffs/astro/externals__plugin-astro__styles__with-sass__input.astro.md)
   - apps/oxfmt/DIVERGENCES.md#astro-style-lang-sass
 
-### Option 2: 684/751 (91.08%)
+### Option 2: 685/751 (91.21%)
 
 ```json
 {"printWidth":120,"singleQuote":true,"semi":false,"astroAllowShorthand":true,"astroCompressHTML":"html","astro":{"allowShorthand":true,"compressHTML":"html"}}
@@ -324,52 +322,52 @@
 - [externals/astro-examples/basics/src/components/Welcome.astro](diffs/astro/externals__astro-examples__basics__src__components__Welcome.astro.md)
   - crates/oxc_formatter_htmlish/DIVERGENCES.md#line-break-before-borrowed-end
 - [externals/astro-examples/framework-alpine/src/components/Counter.astro](diffs/astro/externals__astro-examples__framework-alpine__src__components__Counter.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-pre-expression-formatted
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-code-as-js
 - [externals/astro-examples/starlog/src/pages/index.astro](diffs/astro/externals__astro-examples__starlog__src__pages__index.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/astro-starlight/src/components/AnchorHeading.astro](diffs/astro/externals__astro-starlight__src__components__AnchorHeading.astro.md)
   - crates/oxc_formatter_htmlish/DIVERGENCES.md#astro-plugin-html-printer
 - [externals/astro-starlight/src/components/Head.astro](diffs/astro/externals__astro-starlight__src__components__Head.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/astro-starlight/src/components/Hero.astro](diffs/astro/externals__astro-starlight__src__components__Hero.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/astro-starlight/src/components/PageSidebar.astro](diffs/astro/externals__astro-starlight__src__components__PageSidebar.astro.md)
   - crates/oxc_formatter_css/DIVERGENCES.md#block-comment-ending-line
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/astro-starlight/src/components/Select.astro](diffs/astro/externals__astro-starlight__src__components__Select.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/astro-starlight/src/components/SiteTitle.astro](diffs/astro/externals__astro-starlight__src__components__SiteTitle.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/astro-starlight/src/components/SocialIcons.astro](diffs/astro/externals__astro-starlight__src__components__SocialIcons.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/astrowind/components/blog/Grid.astro](diffs/astro/externals__astrowind__components__blog__Grid.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/astrowind/components/blog/Headline.astro](diffs/astro/externals__astrowind__components__blog__Headline.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/astrowind/components/blog/ListItem.astro](diffs/astro/externals__astrowind__components__blog__ListItem.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/astrowind/components/blog/SinglePost.astro](diffs/astro/externals__astrowind__components__blog__SinglePost.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/astrowind/components/blog/Tags.astro](diffs/astro/externals__astrowind__components__blog__Tags.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/astrowind/components/common/Image.astro](diffs/astro/externals__astrowind__components__common__Image.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/astrowind/components/ui/Headline.astro](diffs/astro/externals__astrowind__components__ui__Headline.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/astrowind/components/ui/Timeline.astro](diffs/astro/externals__astrowind__components__ui__Timeline.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/astrowind/components/widgets/Content.astro](diffs/astro/externals__astrowind__components__widgets__Content.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/astrowind/components/widgets/Footer.astro](diffs/astro/externals__astrowind__components__widgets__Footer.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/astrowind/components/widgets/Header.astro](diffs/astro/externals__astrowind__components__widgets__Header.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/astrowind/components/widgets/Hero.astro](diffs/astro/externals__astrowind__components__widgets__Hero.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/astrowind/components/widgets/Hero2.astro](diffs/astro/externals__astrowind__components__widgets__Hero2.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/astrowind/components/widgets/HeroText.astro](diffs/astro/externals__astrowind__components__widgets__HeroText.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/astrowind/pages/homes/mobile-app.astro](diffs/astro/externals__astrowind__pages__homes__mobile-app.astro.md)
   - crates/oxc_formatter_htmlish/DIVERGENCES.md#astro-plugin-html-printer
 - [externals/astrowind/pages/homes/personal.astro](diffs/astro/externals__astrowind__pages__homes__personal.astro.md)
@@ -379,29 +377,29 @@
 - [externals/astrowind/pages/index.astro](diffs/astro/externals__astrowind__pages__index.astro.md)
   - crates/oxc_formatter_htmlish/DIVERGENCES.md#astro-plugin-html-printer
 - [externals/fulldev-ui/components/blocks/header-4.astro](diffs/astro/externals__fulldev-ui__components__blocks__header-4.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/fulldev-ui/components/blocks/header-5.astro](diffs/astro/externals__fulldev-ui__components__blocks__header-5.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/fulldev-ui/components/blocks/sidebar-1.astro](diffs/astro/externals__fulldev-ui__components__blocks__sidebar-1.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/fulldev-ui/components/style-preview.astro](diffs/astro/externals__fulldev-ui__components__style-preview.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/fulldev-ui/components/ui/avatar/avatar-image.astro](diffs/astro/externals__fulldev-ui__components__ui__avatar__avatar-image.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/fulldev-ui/components/ui/combobox/combobox-input.astro](diffs/astro/externals__fulldev-ui__components__ui__combobox__combobox-input.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/fulldev-ui/components/ui/icon/icon.astro](diffs/astro/externals__fulldev-ui__components__ui__icon__icon.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/fulldev-ui/components/ui/resizable/resizable-handle.astro](diffs/astro/externals__fulldev-ui__components__ui__resizable__resizable-handle.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/fulldev-ui/components/ui/slider/slider.astro](diffs/astro/externals__fulldev-ui__components__ui__slider__slider.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/fulldev-ui/components/ui/tabs/tabs-list.astro](diffs/astro/externals__fulldev-ui__components__ui__tabs__tabs-list.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/fulldev-ui/components/ui/textarea/textarea.astro](diffs/astro/externals__fulldev-ui__components__ui__textarea__textarea.astro.md)
   - crates/oxc_formatter_htmlish/DIVERGENCES.md#astro-plugin-html-printer
 - [externals/fulldev-ui/components/ui/video/video.astro](diffs/astro/externals__fulldev-ui__components__ui__video__video.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/plugin-astro/basic/html-class-attribute-with-line-breaks/input.astro](diffs/astro/externals__plugin-astro__basic__html-class-attribute-with-line-breaks__input.astro.md)
   - crates/oxc_formatter_htmlish/DIVERGENCES.md#astro-class-on-one-line
   - apps/oxfmt/DIVERGENCES.md#astro-jsx-attribute-values-formatted
@@ -424,25 +422,23 @@
 - [externals/plugin-astro/other/doctype-with-extra-attributes/input.astro](diffs/astro/externals__plugin-astro__other__doctype-with-extra-attributes__input.astro.md)
   - crates/oxc_formatter_htmlish/DIVERGENCES.md#doctype-case
 - [externals/plugin-astro/other/expression-in-inline-tag/input.astro](diffs/astro/externals__plugin-astro__other__expression-in-inline-tag__input.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-inline-expression
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-code-as-js
 - [externals/plugin-astro/other/expression-multiple-roots-stress/input.astro](diffs/astro/externals__plugin-astro__other__expression-multiple-roots-stress__input.astro.md)
   - apps/oxfmt/DIVERGENCES.md#astro-jsx-multiple-roots
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/plugin-astro/other/expression-multiple-roots/input.astro](diffs/astro/externals__plugin-astro__other__expression-multiple-roots__input.astro.md)
   - apps/oxfmt/DIVERGENCES.md#astro-jsx-multiple-roots
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/plugin-astro/other/format-with-cursor-position/input.astro](diffs/astro/externals__plugin-astro__other__format-with-cursor-position__input.astro.md)
   - crates/oxc_formatter_htmlish/DIVERGENCES.md#astro-plugin-html-printer
 - [externals/plugin-astro/other/non-jsx-compatible-characters/input.astro](diffs/astro/externals__plugin-astro__other__non-jsx-compatible-characters__input.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/plugin-astro/other/preserve-tag-case/input.astro](diffs/astro/externals__plugin-astro__other__preserve-tag-case__input.astro.md)
   - crates/oxc_formatter_htmlish/DIVERGENCES.md#astro-tag-form-as-written
-- [externals/plugin-astro/other/script-typescript/input.astro](diffs/astro/externals__plugin-astro__other__script-typescript__input.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-script-src-body-as-written
 - [externals/plugin-astro/other/self-closing-script-expression/input.astro](diffs/astro/externals__plugin-astro__other__self-closing-script-expression__input.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/plugin-astro/other/shorthand-in-expression/input.astro](diffs/astro/externals__plugin-astro__other__shorthand-in-expression__input.astro.md)
-  - apps/oxfmt/DIVERGENCES.md#astro-html-mode-markup-parens
+  - apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode
 - [externals/plugin-astro/other/slot-empty-container-html/input.astro](diffs/astro/externals__plugin-astro__other__slot-empty-container-html__input.astro.md)
   - crates/oxc_formatter_htmlish/DIVERGENCES.md#comment-only-element-edges
   - crates/oxc_formatter_htmlish/DIVERGENCES.md#astro-empty-slot-whitespace

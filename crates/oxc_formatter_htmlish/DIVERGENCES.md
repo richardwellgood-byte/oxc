@@ -58,7 +58,7 @@ in `"jsx"`, JS lays out the template, and its compiler drops the line breaks pri
 
 ## astro-empty-slot-whitespace
 
-- Why: uniform-rule (same construct, same output: `{x}` and `<Comp />`, which `prettier-plugin-astro` drops the whitespace around)
+- Why: uniform-rule (whitespace at a block's edge is free by its CSS display, in every mode and dialect)
 - Pin: `tests/fixtures/astro/compress-html/whitespace.astro`
 - Conformance:
   - `externals/plugin-astro/other/slot-empty-container-html/input.astro`
@@ -76,7 +76,9 @@ in `"jsx"`, JS lays out the template, and its compiler drops the line breaks pri
 <div class="footer"> <slot name="footer" /> </div>
 ```
 
-Whitespace at a block's edge is free by its CSS display, in every Astro mode as in every dialect (DIVERGENCES.md#comment-only-element-edges keeps no whitespace, only an empty element).
+Whitespace at a block's edge is free by its CSS display, in every Astro mode as in every dialect: the mode decides which whitespace the compiler keeps, the display whether it renders.
+Prettier drops it around a comment or a `<slot>` in a `.html` file too (`<div> <!-- c --> </div>` prints `<div><!-- c --></div>`).
+Dropping it may make an element match `:empty` once its slot is empty, as Prettier's `.html` output does; DIVERGENCES.md#comment-only-element-edges keeps no whitespace, only an empty element.
 `prettier-plugin-astro` keeps it around an empty slot and a comment, which render nothing (its `canRenderEmpty`),
 but not around an expression or a component, which may render nothing too (`<div> {x} </div>` prints `<div>{x}</div>`):
 the element matches `:empty` then, in both outputs alike, and keeping the whitespace around every child that may render nothing would leave no block edge free.
@@ -84,7 +86,7 @@ the element matches `:empty` then, in both outputs alike, and keeping the whites
 
 ## astro-tag-form-as-written
 
-- Why: uniform-rule (same construct, same output: an empty element of a `.vue` or `.html` file, which Prettier prints as written)
+- Why: uniform-rule (a tag prints in the form written, in every mode and dialect)
 - Pin: `tests/fixtures/astro/compress-html/tag-form.astro`
 - Conformance:
   - `externals/plugin-astro/other/directive/input.astro`
@@ -113,11 +115,11 @@ the element matches `:empty` then, in both outputs alike, and keeping the whites
 A tag prints in the form written, in every mode as in every dialect, a void element's `/>` the one normalization (`<br>` prints `<br />`).
 `prettier-plugin-astro` self-closes an element of no content where its compiler renders the same (a component, a slot, one with `set:html` / `set:text`), in every mode,
 but not a component whose name holds `.` (`<Astro.self></Astro.self>`, `<Card.Header></Card.Header>`), which renders alike either way too.
-Prettier's JSX and HTML printers keep the form as written. A file the plugin formatted keeps its form.
+Prettier's JSX and HTML printers keep the form as written, the layouts of `"jsx"` and of `"html"` / `"none"` (an empty element of a `.vue` or `.html` file too). A file the plugin formatted keeps its form.
 
 ## astro-class-on-one-line
 
-- Why: uniform-rule (same construct, same output: a class list of a `.html` or `.vue` file, which Prettier prints on one line)
+- Why: uniform-rule (an attribute value formats by the language it holds, in every mode and dialect)
 - Pin: `tests/fixtures/astro/compress-html/class.astro`
 - Conformance:
   - `externals/plugin-astro/basic/html-class-attribute-with-line-breaks/input.astro`
@@ -137,12 +139,12 @@ Prettier's JSX and HTML printers keep the form as written. A file the plugin for
 ></div>
 ```
 
-A class list prints its names one space apart, in every mode as in every dialect (DIVERGENCES.md#class-ascii-whitespace).
+A class list prints its names one space apart, in every mode as in every dialect and as Prettier prints a `.html` or `.vue` file's (DIVERGENCES.md#class-ascii-whitespace, apps/oxfmt/DIVERGENCES.md#astro-jsx-attribute-values-formatted).
 `prettier-plugin-astro` joins each line's names and keeps the line breaks, in every mode. HTML reads both lists alike.
 
 ## astro-plugin-html-printer
 
-- Why: uniform-rule (same construct, same output: the same markup in a `.html` file, which Prettier prints as ours; a `{}`, Vue's `{{ }}`)
+- Why: uniform-rule (markup lays out in its mode's language: HTML's under `astro.compressHTML: "html"` / `"none"`, as Prettier prints a `.html` file; a `{}` as Vue's `{{ }}`)
 - Pin: `tests/fixtures/astro/compress-html/html-printer.astro`
 - Conformance:
   - `externals/astro-starlight/src/components/AnchorHeading.astro`
@@ -185,9 +187,11 @@ A class list prints its names one space apart, in every mode as in every dialect
 </textarea>
 ```
 
-In `astro.compressHTML: "html"` and `"none"`, `prettier-plugin-astro` lays out the markup by a printer of its own, older than Prettier's HTML printer, which this crate follows as for a `.html` file:
+In `astro.compressHTML: "html"` and `"none"`, the markup lays out as HTML (apps/oxfmt/DIVERGENCES.md#astro-expression-markup-by-mode), which this crate prints as for a `.html` file.
+`prettier-plugin-astro` lays it out by a printer of its own, older than Prettier's HTML printer:
 a line break after a `<br />` that whitespace follows, one before a lone child after a line break (an element, or a `{}` as Vue's `{{ }}`), line breaks kept between inline siblings,
 an end tag's `>` borrowed onto the next line after an inline child glued to its end (`c.</span⏎>`), an element of comments only glued to them (DIVERGENCES.md#comment-only-element-edges),
+a self-closing element's attributes kept on one line past the width, its `/>` moved to the next line (`<svg … ⏎/>`, where ours breaks the attributes),
 and no line break after `<textarea>`, which HTML drops (in every mode: in `jsx` a `<textarea>` is a hole this crate prints).
 The plugin's printer also lends an inline element's `>` to a glued text in one place and not in another of the same form.
 
